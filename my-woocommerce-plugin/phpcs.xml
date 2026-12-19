@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<ruleset name="My WooCommerce Plugin Coding Standards">
+    <description>WordPress and WooCommerce coding standards for My WooCommerce Plugin</description>
+
+    <!-- 검사할 파일 패턴 -->
+    <file>./includes</file>
+    <file>./my-woocommerce-plugin.php</file>
+
+    <!-- 제외할 파일/디렉토리 -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/tests/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+
+    <!-- 인자 설정 -->
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/> <!-- Show sniff codes and progress -->
+    <arg name="parallel" value="8"/> <!-- 병렬 처리로 속도 향상 -->
+
+    <!-- WordPress 코딩 표준 -->
+    <rule ref="WordPress">
+        <!-- 파일 주석 요구사항 완화 -->
+        <exclude name="Squiz.Commenting.FileComment.Missing"/>
+        <exclude name="Squiz.Commenting.FileComment.MissingPackageTag"/>
+
+        <!-- 변수명 제약 완화 (PSR-2 스타일 허용) -->
+        <exclude name="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase"/>
+
+        <!-- 배열 선언 스타일 완화 -->
+        <exclude name="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound"/>
+    </rule>
+
+    <!-- WooCommerce 표준 추가 -->
+    <rule ref="WooCommerce-Core"/>
+
+    <!-- WordPress VIP 표준 (선택적) -->
+    <!-- <rule ref="WordPress-VIP-Go"/> -->
+
+    <!-- PHP 호환성 검사 (PHP 7.4+) -->
+    <config name="testVersion" value="7.4-"/>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- 텍스트 도메인 검사 -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="my-woocommerce-plugin"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- 네임스페이스 및 클래스명 검사 -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="my_wc"/>
+                <element value="MY_WC"/>
+                <element value="YourVendor\MyWooCommercePlugin"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- 보안 검사 강화 -->
+    <rule ref="WordPress.Security"/>
+    <rule ref="WordPress.DB.PreparedSQL"/>
+    <rule ref="WordPress.WP.PreparedSQL"/>
+
+    <!-- 최소 지원 WP/PHP 버전 -->
+    <config name="minimum_supported_wp_version" value="6.4"/>
+</ruleset>

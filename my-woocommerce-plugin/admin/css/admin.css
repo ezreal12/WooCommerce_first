@@ -1,0 +1,24 @@
+/**
+ * Admin-specific styles for the plugin.
+ *
+ * @link       https://example.com
+ * @since      1.0.0
+ *
+ * @package    MyWooCommercePlugin
+ * @subpackage MyWooCommercePlugin/admin/css
+ */
+
+/* Settings page styles */
+.my-woocommerce-plugin-settings {
+	max-width: 800px;
+}
+
+.my-woocommerce-plugin-settings .form-table th {
+	padding-left: 0;
+}
+
+.my-woocommerce-plugin-settings .description {
+	color: #666;
+	font-size: 13px;
+	margin-top: 5px;
+}

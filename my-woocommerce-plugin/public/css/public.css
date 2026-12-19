@@ -1,0 +1,18 @@
+/**
+ * Public-facing styles for the plugin.
+ *
+ * @link       https://example.com
+ * @since      1.0.0
+ *
+ * @package    MyWooCommercePlugin
+ * @subpackage MyWooCommercePlugin/public/css
+ */
+
+/* Public-facing styles */
+.my-woocommerce-plugin-wrapper {
+	margin: 20px 0;
+}
+
+.my-woocommerce-plugin-content {
+	padding: 15px;
+}

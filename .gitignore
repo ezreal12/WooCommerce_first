@@ -1,0 +1,207 @@
+# ============================================================================
+# WooCommerce Plugin Development - Root Level .gitignore
+# ============================================================================
+
+# ============================================================================
+# WordPress Core & Content
+# ============================================================================
+# WordPress core (except our custom wp-config and plugin)
+/wp-content/plugins/*/
+!/wp-content/plugins/my-woocommerce-plugin/
+/wp-content/themes/*/
+!/wp-content/themes/index.php
+/wp-content/upgrade/
+/wp-content/languages/
+/wp-content/cache/
+
+# WordPress configuration
+wp-config.php
+wp-config-sample.php
+.htaccess
+
+# WordPress generated files
+/wp-load.php
+/wp-login.php
+/index.php
+/license.txt
+/readme.html
+/wp-*.php
+/wp-settings.php
+/wp-cron.php
+/wp-mail.php
+
+# WordPress database backups
+*.sql
+*.sql.gz
+*.sql.zip
+
+# ============================================================================
+# Docker & Development Environment
+# ============================================================================
+.dockerignore
+.env.docker
+.env.local
+.docker-env
+mysql-data/
+postgres-data/
+redis-data/
+
+# PHP/Apache
+php-fpm.log
+apache-error.log
+apache-access.log
+apache.conf.local
+
+# ============================================================================
+# Node.js & JavaScript
+# ============================================================================
+/node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+/pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.npm/
+.eslintcache
+.stylelintcache
+
+# ============================================================================
+# PHP & Composer
+# ============================================================================
+/vendor/
+composer.lock
+composer.phar
+.php-cs-fixer.cache
+phpcs-cache.json
+
+# ============================================================================
+# Build & Distribution
+# ============================================================================
+/dist/
+/build/
+/coverage/
+/var/
+*.zip
+*.tar.gz
+
+# ============================================================================
+# IDE & Editor
+# ============================================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.sublime-grunt.cache
+.atom/
+.DS_Store
+Thumbs.db
+.editorconfig
+*.swp
+*.swo
+*~
+
+# VSCode temporary files
+.vscode-test/
+.vscode-server/
+.history/
+
+# WebStorm
+.WebStorm*
+.jsInspection*
+
+# ============================================================================
+# Testing & Debugging
+# ============================================================================
+phpunit.xml
+.phpunit.result.cache
+.coverage/
+junit.xml
+clover.xml
+coverage.xml
+*.hprof
+
+# XDebug logs
+xdebug.trace
+.xdebug.*
+
+# ============================================================================
+# Logs
+# ============================================================================
+*.log
+logs/
+!logs/.gitkeep
+
+# WordPress debug logs
+wp-content/debug.log
+wp-content/debug.log.gz
+
+# ============================================================================
+# Temporary & Cache Files
+# ============================================================================
+*.tmp
+*.bak
+*.cache
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.cache/
+/tmp/
+/temp/
+
+# ============================================================================
+# Sensitive Files
+# ============================================================================
+.env
+.env.local
+.env.*.local
+secrets.json
+credentials.json
+.aws/
+
+
+
+# ============================================================================
+# GitHub & CI/CD (Custom - Keep repo)
+# ============================================================================
+# .github/workflows/ - KEEP (CI/CD configuration)
+# .github/issue_template/ - KEEP (Issue templates)
+
+# ============================================================================
+# Amplifier (Microsoft Amplifier - Development only)
+# ============================================================================
+/amplifier/node_modules/
+/amplifier/dist/
+amplifier.lock
+.amplifier.cache
+
+# ============================================================================
+# Project Specific
+# ============================================================================
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# System files
+Thumbs.db
+$RECYCLE.BIN/
+
+# ============================================================================
+# Keep Important Plugin Files
+# ============================================================================
+# Make sure our plugin is always tracked
+!my-woocommerce-plugin/
+!my-woocommerce-plugin/.gitkeep
+!my-woocommerce-plugin/**/.gitkeep

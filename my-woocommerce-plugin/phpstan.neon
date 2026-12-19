@@ -1,0 +1,44 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 8
+
+    # 분석할 경로
+    paths:
+        - includes/
+        - my-woocommerce-plugin.php
+
+    # 제외할 경로
+    excludePaths:
+        - vendor/
+        - node_modules/
+        - tests/
+        - assets/
+
+    # WordPress 환경 설정
+    bootstrapFiles:
+        - tests/bootstrap-phpstan.php
+
+    # WordPress 상수 정의
+    stubFiles:
+        - phpstan/wordpress-stubs.php
+
+    # 무시할 에러 패턴 (신중하게 사용)
+    ignoreErrors:
+        # WordPress 전역 변수
+        - '#Undefined variable: \$wpdb#'
+        - '#Variable \$post might not be defined#'
+
+        # WooCommerce 동적 속성 (필요시)
+        # - '#Access to an undefined property WC_Product::\$.*#'
+
+    # 타입 검사 엄격도
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+
+    # 성능 최적화
+    tmpDir: var/phpstan
+    parallel:
+        maximumNumberOfProcesses: 4
+        processTimeout: 300.0

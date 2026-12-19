@@ -1,0 +1,112 @@
+{
+  "name": "yourvendor/my-woocommerce-plugin",
+  "description": "A professional WooCommerce plugin with advanced features",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Your Name",
+      "email": "your.email@example.com",
+      "homepage": "https://yourwebsite.com",
+      "role": "Developer"
+    }
+  ],
+  "keywords": [
+    "wordpress",
+    "woocommerce",
+    "plugin",
+    "e-commerce"
+  ],
+  "homepage": "https://github.com/yourvendor/my-woocommerce-plugin",
+  "support": {
+    "issues": "https://github.com/yourvendor/my-woocommerce-plugin/issues",
+    "source": "https://github.com/yourvendor/my-woocommerce-plugin"
+  },
+  "require": {
+    "php": ">=7.4",
+    "composer/installers": "^2.2"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "phpstan/phpstan": "^1.10",
+    "phpstan/extension-installer": "^1.3",
+    "szepeviktor/phpstan-wordpress": "^1.3",
+    "squizlabs/php_codesniffer": "^3.7",
+    "wp-coding-standards/wpcs": "^3.0",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "automattic/phpcs-neutron-standard": "^1.7",
+    "brain/monkey": "^2.6",
+    "mockery/mockery": "^1.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "YourVendor\\MyWooCommercePlugin\\": "includes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "YourVendor\\MyWooCommercePlugin\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": [
+      "@php vendor/bin/phpunit --colors=always"
+    ],
+    "test:coverage": [
+      "@php vendor/bin/phpunit --coverage-html coverage --colors=always"
+    ],
+    "phpstan": [
+      "@php vendor/bin/phpstan analyse --memory-limit=2G"
+    ],
+    "phpcs": [
+      "@php vendor/bin/phpcs"
+    ],
+    "phpcbf": [
+      "@php vendor/bin/phpcbf"
+    ],
+    "lint": [
+      "@phpcs",
+      "@phpstan"
+    ],
+    "fix": [
+      "@phpcbf"
+    ],
+    "check-all": [
+      "@lint",
+      "@test"
+    ]
+  },
+  "scripts-descriptions": {
+    "test": "Run PHPUnit tests",
+    "test:coverage": "Run PHPUnit with code coverage report",
+    "phpstan": "Run PHPStan static analysis",
+    "phpcs": "Check coding standards with PHPCS",
+    "phpcbf": "Auto-fix coding standards violations",
+    "lint": "Run all linters (PHPCS + PHPStan)",
+    "fix": "Auto-fix code style issues",
+    "check-all": "Run all quality checks (lint + test)"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "phpstan/extension-installer": true
+    },
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "platform": {
+      "php": "7.4"
+    }
+  },
+  "extra": {
+    "installer-paths": {
+      "vendor/{$vendor}/{$name}/": [
+        "type:wordpress-plugin"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

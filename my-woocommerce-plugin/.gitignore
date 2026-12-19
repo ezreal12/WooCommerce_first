@@ -1,0 +1,156 @@
+# ============================================================================
+# WooCommerce Plugin .gitignore
+# ============================================================================
+
+# ============================================================================
+# Dependencies
+# ============================================================================
+/vendor/
+/node_modules/
+.pnpm-store/
+
+# ============================================================================
+# Build outputs & Distribution
+# ============================================================================
+/assets/dist/
+/assets/build/
+/build/
+/dist/
+/release/
+*.zip
+*.tar.gz
+
+# ============================================================================
+# Node.js related
+# ============================================================================
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+npm-shrinkwrap.json
+.npm/
+.pnpm/
+.yarn/
+.eslintcache
+.stylelintcache
+
+# ============================================================================
+# PHP Composer
+# ============================================================================
+composer.lock
+composer.phar
+.php-cs-fixer.cache
+
+# ============================================================================
+# Logs & Debugging
+# ============================================================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+xdebug.trace
+.xdebug.*
+
+# WordPress debug log
+debug.log
+
+# ============================================================================
+# Environment variables & Secrets
+# ============================================================================
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.json
+
+# ============================================================================
+# IDE & Editor
+# ============================================================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.sublime-grunt.cache
+.atom/
+.LSP.*
+.DS_Store
+Thumbs.db
+.editorconfig
+*.swp
+*.swo
+*~
+
+# VSCode specific (if kept in repo, still ignore some files)
+.history/
+.vscode-test/
+
+# WebStorm
+.WebStorm*
+.jsInspection*
+
+# ============================================================================
+# Testing & Coverage
+# ============================================================================
+phpunit.xml
+phpunit.xml.dist
+.phpunit.result.cache
+coverage/
+.coverage/
+coverage.xml
+clover.xml
+junit.xml
+*.hprof
+
+# Jest
+.jest-cache/
+jest-coverage/
+
+# ============================================================================
+# Temporary & Cache Files
+# ============================================================================
+*.tmp
+*.bak
+*.cache
+.cache/
+/tmp/
+/temp/
+.DS_Store
+Thumbs.db
+
+# ============================================================================
+# OS Files
+# ============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ============================================================================
+# PHP CodeSniffer
+# ============================================================================
+.phpcs-cache
+phpcs-cache.json
+
+# ============================================================================
+# Build & Dist (if not already covered)
+# ============================================================================
+/var/
+
+# ============================================================================
+# Important: Keep these files
+# ============================================================================
+# Make sure we track important configuration files
+!.gitkeep
+!.nvmrc
+!.prettierrc
+!.prettierignore
+!phpstan.neon
+!phpcs.xml
+!tsconfig.json
+!.eslintrc.js
+!webpack.config.js

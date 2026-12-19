@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  # WordPress + WooCommerce 컨테이너
+  wordpress:
+    image: wordpress:latest
+    container_name: woocommerce-dev
+    ports:
+      - "8000:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress_db
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_DEBUG_LOG: true
+      WORDPRESS_DEBUG_DISPLAY: false
+      # XDebug 설정
+      PHP_IDE_CONFIG: "serverName=localhost"
+      XDEBUG_MODE: "debug,develop"
+      XDEBUG_CONFIG: "client_host=host.docker.internal client_port=9003"
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - ./my-woocommerce-plugin:/var/www/html/wp-content/plugins/my-woocommerce-plugin
+      - ./wp-config-custom.php:/var/www/html/wp-config-custom.php:ro
+    depends_on:
+      - db
+    networks:
+      - woocommerce-network
+    restart: unless-stopped
+
+  # MySQL 데이터베이스
+  db:
+    image: mysql:8.0
+    container_name: woocommerce-db
+    environment:
+      MYSQL_DATABASE: wordpress_db
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - woocommerce-network
+    restart: unless-stopped
+
+  # phpMyAdmin (데이터베이스 관리)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: woocommerce-phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: wordpress
+      PMA_PASSWORD: ${PMA_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - woocommerce-network
+    restart: unless-stopped
+
+volumes:
+  db_data:
+
+networks:
+  woocommerce-network:
+    driver: bridge

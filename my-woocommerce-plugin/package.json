@@ -1,0 +1,76 @@
+{
+  "name": "my-woocommerce-plugin",
+  "version": "1.0.0",
+  "description": "A professional WooCommerce plugin with React-based admin interface",
+  "author": "Your Name <your.email@example.com>",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "build:production": "NODE_ENV=production wp-scripts build",
+    "check-engines": "wp-scripts check-engines",
+    "check-licenses": "wp-scripts check-licenses",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "lint:md:docs": "wp-scripts lint-md-docs",
+    "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "test:e2e": "wp-scripts test-e2e",
+    "test:unit": "wp-scripts test-unit-js",
+    "test:unit:watch": "wp-scripts test-unit-js --watch",
+    "test:coverage": "wp-scripts test-unit-js --coverage",
+    "clean": "rm -rf assets/dist node_modules",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.46",
+    "@types/react-dom": "^18.2.18",
+    "@types/wordpress__block-editor": "^11.5.9",
+    "@types/wordpress__blocks": "^12.5.9",
+    "@types/wordpress__components": "^23.0.9",
+    "@types/wordpress__data": "^9.1.9",
+    "@types/wordpress__editor": "^13.6.7",
+    "@wordpress/scripts": "^27.1.0",
+    "@wordpress/env": "^9.1.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@wordpress/api-fetch": "^7.1.0",
+    "@wordpress/components": "^27.1.0",
+    "@wordpress/data": "^10.1.0",
+    "@wordpress/element": "^6.1.0",
+    "@wordpress/i18n": "^5.1.0",
+    "@wordpress/icons": "^10.1.0",
+    "@wordpress/notices": "^5.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "wp-scripts format",
+      "wp-scripts lint-js --fix"
+    ],
+    "*.{css,scss}": [
+      "wp-scripts format",
+      "wp-scripts lint-style --fix"
+    ],
+    "*.php": [
+      "composer phpcbf"
+    ]
+  }
+}
