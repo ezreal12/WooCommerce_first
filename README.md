@@ -1,346 +1,148 @@
-# My WooCommerce Plugin
+# WooCommerce_first
 
-현대적인 기술 스택(React, TypeScript, PHP)을 활용한 WooCommerce 플러그인 개발 프로젝트입니다.
+WordPress/WooCommerce 플러그인(`my-woocommerce-plugin`) 개발 작업 공간입니다. 플러그인 스캐폴드, Docker 기반 로컬 개발 환경, 개발 문서와 VS Code/XDebug 설정 스크립트를 함께 담고 있습니다.
 
-## 🎯 프로젝트 개요
+Last updated: 2026-12-20
 
-**목표**: WooCommerce 플러그인 개발 및 판매
-**기술 스택**: PHP 8.2+ | React 18 | TypeScript 5 | WordPress 6.0+ | WooCommerce 7.0+
-**라이선스**: GPL v2+
+## 주요 내용
 
-## 📁 프로젝트 구조
+- **`my-woocommerce-plugin/`**: "My WooCommerce Plugin" v1.0.0 플러그인 소스
+  - PHP 클래스: `includes/`(`Core`, `Loader`, `Activator`, `Deactivator`, `I18n`, `Logger`), `admin/class-admin.php`, `public/class-public.php` (`MyWooCommercePlugin` 네임스페이스)
+  - 플러그인 로드 시 PHP 7.4 이상 검사, HPOS(`custom_order_tables`) 호환 선언, 플러그인 목록의 설정/문서/지원 링크 등록
+  - `@wordpress/scripts` 기반 JS/TS 빌드·린트 설정(`package.json`), Composer 품질 도구 설정(`composer.json`)
+  - WordPress.org 형식의 `readme.txt`
+- **`docker-compose.yml`**: WordPress, MySQL 8.0, phpMyAdmin 로컬 개발 스택
+- **`docs/`**: Phase 1(개발 환경·IDE·디버깅) / Phase 2(플러그인 구조·의존성·메인 파일) 작업 문서
+- **루트 문서**: `PROJECT_SUMMARY.md`, `DEVELOPMENT_ROADMAP.md`, `PHASE1_DEVELOPMENT_PROGRESS.md`, `PHASE2_DEVELOPMENT_PROGRESS.md`, `README_IDE_SETUP.md`, `SETUP_SUMMARY.md` 등 개발 기록
+- **루트 스크립트**: `create-plugin-structure.sh`, `verify-plugin-structure.sh`, `install-vscode-extensions.sh`, `vscode-setup-check.sh`
 
-```
-my-woocommerce-plugin/
-├── includes/              # PHP 핵심 클래스 (PSR-4)
-│   ├── Admin/            # 관리자 기능
-│   ├── API/              # REST API 엔드포인트
-│   ├── Models/           # 데이터 모델
-│   ├── Services/         # 비즈니스 로직
-│   ├── Traits/           # 재사용 가능한 기능
-│   ├── class-core.php    # 메인 싱글톤 클래스
-│   ├── class-loader.php  # 액션/필터 관리
-│   └── class-i18n.php    # 국제화
-│
-├── src/                   # TypeScript/React 소스
-│   ├── admin/            # 관리자 페이지 컴포넌트
-│   ├── blocks/           # 블록 에디터 컴포넌트
-│   └── types/            # TypeScript 타입 정의
-│
-├── assets/                # 빌드된 CSS/JS
-│   ├── css/              # 스타일시트
-│   ├── js/               # JavaScript 번들
-│   └── images/           # 이미지 파일
-│
-├── templates/             # PHP 템플릿
-│   └── admin/            # 관리자 페이지 템플릿
-│
-├── tests/                 # 테스트 파일
-│   ├── unit/             # 단위 테스트
-│   └── integration/       # 통합 테스트
-│
-├── languages/             # 번역 파일 (.po, .pot)
-├── docs/                  # 개발 문서
-│   └── reports/          # 에이전트 분석 보고서
-│
-├── my-woocommerce-plugin.php  # 메인 플러그인 파일
-├── uninstall.php              # 플러그인 제거 스크립트
-├── readme.txt                 # WordPress.org 표준 문서
-├── composer.json              # PHP 의존성
-├── package.json               # JavaScript 의존성
-├── phpcs.xml                  # 코딩 표준
-├── phpstan.neon               # 정적 분석
-├── tsconfig.json              # TypeScript 설정
-├── webpack.config.js          # 번들 설정
-└── docker-compose.yml         # 개발 환경
-```
+## 사용법
 
-## 🚀 빠른 시작
-
-### 1. 환경 설정
+### 1. 플러그인 의존성 설치 및 검증
 
 ```bash
-# PHP 의존성 설치
+cd my-woocommerce-plugin
+
+# 자동 설치 스크립트 (PHP >= 7.4, Composer, Node.js >= 20, pnpm 확인 후 composer/pnpm 설치)
+./install-dependencies.sh
+
+# 설정 검증
+./verify-setup.sh
+```
+
+수동 설치:
+
+```bash
+cd my-woocommerce-plugin
 composer install
-
-# JavaScript 의존성 설치
-npm install  # 또는 pnpm install
-
-# (선택) 의존성 검증
-./scripts/verify-setup.sh
+pnpm install
 ```
 
-### 2. 개발 시작
+### 2. JavaScript/TypeScript 명령
+
+`my-woocommerce-plugin/package.json`에 정의된 스크립트입니다.
 
 ```bash
-# TypeScript/React 개발 서버 실행
-npm start
+cd my-woocommerce-plugin
 
-# 프로덕션 빌드
-npm run build
-
-# 코드 포매팅
-npm run format
-
-# 린팅 및 테스트
-npm run lint:js
-npm run test:js
+pnpm start              # wp-scripts 개발 모드
+pnpm build              # 빌드
+pnpm build:production   # 프로덕션 빌드
+pnpm lint:js            # ESLint
+pnpm lint:css           # Stylelint
+pnpm format             # wp-scripts format
+pnpm test:unit          # Jest 단위 테스트
+pnpm test:coverage      # 커버리지 포함 단위 테스트
+pnpm plugin-zip         # 플러그인 ZIP 생성
 ```
 
-### 3. 플러그인 활성화
+### 3. PHP 품질 검사 명령
+
+`my-woocommerce-plugin/composer.json`에 정의된 스크립트입니다.
 
 ```bash
-# Docker WordPress 실행 (docker-compose.yml 필요)
-docker-compose up -d
+cd my-woocommerce-plugin
 
-# WordPress 관리자 접속
-# http://localhost:8000
-# - 사용자명: admin
-# - 비밀번호: ${WP_ADMIN_PASSWORD}
+composer phpcs      # WordPress/WooCommerce 코딩 표준 검사
+composer phpcbf     # 코딩 표준 자동 수정
+composer phpstan    # PHPStan 정적 분석 (level 8)
+composer test       # PHPUnit 실행
+composer lint       # phpcs + phpstan
+composer check-all  # lint + test
 ```
 
-## 📖 주요 명령어
+### 4. Docker 개발 환경
 
-| 명령어 | 설명 |
-|--------|------|
-| `npm start` | 개발 서버 실행 (Hot Reload) |
-| `npm run build` | 프로덕션 빌드 |
-| `npm run lint:js` | JavaScript 린팅 |
-| `npm run test:js` | JavaScript 단위 테스트 |
-| `composer test` | PHP 단위 테스트 |
-| `composer phpstan` | PHP 정적 분석 |
-| `composer phpcs` | PHP 코딩 표준 검사 |
-| `npm run format` | 코드 자동 포매팅 |
-
-## 🔧 개발 워크플로우
-
-### 1. 플러그인 파일 구조
-
-**메인 플러그인 파일** (`my-woocommerce-plugin.php`):
-```php
-<?php
-/**
- * Plugin Name: My WooCommerce Plugin
- * Version: 1.0.0
- * Text Domain: my-woocommerce-plugin
- * Domain Path: /languages
- */
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
-// Composer 오토로더
-require_once __DIR__ . '/vendor/autoload.php';
-
-// 플러그인 초기화
-MyPlugin\Core::instance();
-```
-
-### 2. PHP 클래스 구조
-
-모든 PHP 클래스는 `includes/` 디렉토리에 위치하며, PSR-4 오토로더를 따릅니다:
-
-```php
-namespace MyPlugin;
-
-class My_Class {
-    // 클래스 정의
-}
-
-// composer.json에서 PSR-4 설정:
-// "psr-4": { "MyPlugin\\": "includes/" }
-```
-
-### 3. React/TypeScript 개발
-
-`src/` 디렉토리에서 React 컴포넌트 개발:
-
-```typescript
-// src/admin/Example.tsx
-import { useState } from 'react';
-
-export default function Example() {
-  const [count, setCount] = useState(0);
-
-  return (
-    <button onClick={() => setCount(count + 1)}>
-      Count: {count}
-    </button>
-  );
-}
-```
-
-### 4. WordPress 후크 활용
-
-플러그인에서 WordPress 액션/필터 사용:
-
-```php
-// includes/class-loader.php
-add_action( 'plugins_loaded', [ $this, 'init' ], 10 );
-add_filter( 'manage_posts_columns', [ $this, 'add_custom_column' ], 10 );
-add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ], 10 );
-```
-
-## 📊 개발 환경
-
-### Docker Compose 활용
+`docker-compose.yml`은 다음 환경 변수를 참조합니다: `WORDPRESS_DB_PASSWORD`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `PMA_PASSWORD`. 또한 루트의 `wp-config-custom.php`를 읽기 전용으로 마운트합니다(이 파일은 저장소에 포함되어 있지 않으므로 직접 준비해야 합니다).
 
 ```bash
-# WordPress, MySQL, phpMyAdmin 실행
-docker-compose up -d
-
-# 서비스 상태 확인
+docker-compose up -d     # WordPress(8000), MySQL(3306), phpMyAdmin(8080) 실행
 docker-compose ps
-
-# 로그 확인
 docker-compose logs -f wordpress
-
-# 서비스 중지
 docker-compose down
 ```
 
-### 디버깅
-
-XDebug를 사용한 PHP 디버깅:
-- VS Code에서 자동 설정됨
-- 중단점 설정 후 `docker-compose up -d` 실행
-- 관리자 페이지 접속 시 자동으로 디버거 연결
-
-## 📝 코드 표준
-
-### PHP 코딩 표준
+### 5. VS Code / XDebug
 
 ```bash
-# 코딩 표준 검사
-composer phpcs
-
-# 자동 수정
-composer phpcs -- --fix
+./install-vscode-extensions.sh   # VS Code 확장 일괄 설치
+./vscode-setup-check.sh          # VS Code 설정 확인
 ```
 
-- WordPress Coding Standard 준수
-- PSR-4 네임스페이스 사용
-- 모든 함수/클래스에 주석 작성
+XDebug 설정은 루트의 `xdebug.ini`에 있으며, 관련 안내는 `README_IDE_SETUP.md`, `docs/PHASE1_TASK_C_IDE_SETUP.md`, `docs/PHASE1_TASK_D_DEBUGGING_SETUP.md`에 있습니다.
 
-### JavaScript 코딩 표준
+### 6. 플러그인 구조 생성·검증 스크립트
 
 ```bash
-# 린팅 및 포매팅
-npm run lint:js
-npm run format
+./create-plugin-structure.sh   # 플러그인 기본 디렉터리/파일 생성
+./verify-plugin-structure.sh   # 구조 검증
 ```
 
-- ESLint + Prettier
-- TypeScript 엄격 모드
-- Jest를 사용한 단위 테스트
+## 저장소 구조
 
-## 🧪 테스트
-
-### PHP 단위 테스트
-
-```bash
-composer test
-
-# 특정 테스트만 실행
-composer test -- --filter TestClassName
+```text
+WooCommerce_first/
+├── my-woocommerce-plugin/          # 플러그인 본체
+│   ├── my-woocommerce-plugin.php   # 플러그인 메인 파일 (v1.0.0)
+│   ├── includes/                   # PHP 핵심 클래스
+│   ├── admin/                      # 관리자 영역 클래스 및 자산
+│   ├── public/                     # 공개 영역 클래스 및 자산
+│   ├── assets/src/                 # TypeScript 소스 (현재 types/wordpress.d.ts)
+│   ├── assets/js/                  # admin-debug-example.js
+│   ├── phpstan/                    # PHPStan 스텁
+│   ├── tests/                      # bootstrap-phpstan.php
+│   ├── .github/workflows/          # quality-checks.yml (PHP/JS 품질 검사 CI)
+│   ├── composer.json / package.json / phpcs.xml / phpstan.neon / tsconfig.json
+│   ├── install-dependencies.sh / verify-setup.sh
+│   ├── readme.txt / README.md / QUICK_REFERENCE.md
+│   └── uninstall.php
+├── docs/                           # Phase 1·2 개발 문서
+├── wp-content/                     # WordPress wp-content 마운트용 기본 파일
+├── docker-compose.yml
+├── xdebug.ini
+├── create-plugin-structure.sh
+├── verify-plugin-structure.sh
+├── install-vscode-extensions.sh
+├── vscode-setup-check.sh
+├── PROJECT_SUMMARY.md
+├── DEVELOPMENT_ROADMAP.md
+├── README_IDE_SETUP.md
+├── SETUP_SUMMARY.md
+├── PHASE1_DEVELOPMENT_PROGRESS.md
+├── PHASE2_DEVELOPMENT_PROGRESS.md
+└── DEBUGGING_ENVIRONMENT_COMPLETE.md
 ```
 
-### JavaScript 단위 테스트
+루트에는 리서치/계획 문서(`WooCommerce_Plugin_Development_Final_Plan_2025.md`, `WooCommerce_Plugin_Sales_Distribution_Report_2025.md`, `woocommerce_plugin_development_ecosystem_2025.md`, `wordpress-plugin-boilerplate-woocommerce-research.md`)도 있습니다.
 
-```bash
-npm run test:js
+## 요구사항 및 주의사항
 
-# Watch 모드
-npm run test:js -- --watch
-```
-
-## 🌍 국제화 (i18n)
-
-```bash
-# 번역 파일 생성 (.pot, .po)
-npm run i18n
-
-# 번역 파일 위치
-languages/
-├── my-woocommerce-plugin.pot  # 템플릿
-├── my-woocommerce-plugin-ko_KR.po
-└── my-woocommerce-plugin-ko_KR.mo
-```
-
-## 📦 배포
-
-### WordPress.org 제출
-
-1. readme.txt 업데이트
-2. 버전 번호 업데이트
-3. 번역 파일 추가
-4. 공식 저장소에 제출
-
-### 자체 배포
-
-```bash
-# 프로덕션 빌드
-npm run build
-
-# ZIP 파일 생성
-zip -r my-woocommerce-plugin.zip \
-  my-woocommerce-plugin/ \
-  -x "*.git*" "node_modules/*" "vendor/*" "tests/*"
-```
-
-## 🐛 문제 해결
-
-### npm install 실패
-
-```bash
-# Node.js 버전 확인 (20.x LTS 필수)
-node --version
-
-# npm 캐시 정리
-npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### composer install 실패
-
-```bash
-# PHP 버전 확인 (7.4+ 필수)
-php --version
-
-# Composer 업데이트
-composer self-update
-composer install --no-dev
-```
-
-### Docker 문제
-
-```bash
-# 컨테이너 재시작
-docker-compose restart wordpress
-
-# 모든 컨테이너 재생성
-docker-compose down
-docker-compose up -d
-```
-
-## 📚 추가 문서
-
-- [Phase 2 개발 현황](./PHASE2_DEVELOPMENT_PROGRESS.md)
-- [Boilerplate 분석](./docs/PHASE2_TASK_A_BOILERPLATE_ANALYSIS.md)
-- [플러그인 구조](./docs/PHASE2_TASK_B_PLUGIN_STRUCTURE.md)
-- [의존성 설정](./docs/PHASE2_TASK_C_COMPOSER_NPM_SETUP.md)
-- [핵심 파일](./docs/PHASE2_TASK_D_MAIN_FILES.md)
-
-## 🤝 기여
-
-1. 코딩 표준 준수 (`composer phpcs`)
-2. 테스트 작성 및 통과 (`composer test`)
-3. 문서 업데이트
-
-## 📄 라이선스
-
-GPL v2 or later
-
----
-
-**시작하기**: `npm install && npm start` ⚡
+- **플러그인 요구사항**: PHP 7.4 이상, WordPress 6.0 이상, WooCommerce 7.0 이상 (`WC tested up to: 9.0`). 플러그인 헤더와 `composer.json`, `package.json` 기준 라이선스는 GPL-2.0-or-later입니다. 별도 `LICENSE` 파일은 저장소에 없습니다.
+- **개발 도구 요구사항**: Composer 2.x, Node.js 20.x(`.nvmrc`: `20.10.0`), pnpm 8 이상 (`package.json`의 `engines`).
+- **현재 저장소 상태**
+  - `vendor/`, `node_modules/`, `assets/dist/`와 lockfile은 저장소에 커밋되어 있지 않습니다.
+  - `tests/`에는 `bootstrap-phpstan.php`만 있습니다(별도 PHPUnit 테스트 클래스 없음).
+  - `my-woocommerce-plugin.php`의 WooCommerce 활성화 검사 호출은 "temporarily disabled for demo purposes" 주석으로 비활성화되어 있습니다.
+  - `docker-compose.yml`이 참조하는 `wp-config-custom.php`와 VS Code 설정 디렉터리(`.vscode/`)는 저장소에 포함되어 있지 않습니다.
+  - 플러그인 헤더·`readme.txt`의 작성자/URL 등 일부 값은 `Your Name`, `https://example.com` 같은 플레이스홀더입니다.
+- **문서**: `my-woocommerce-plugin/README.md`와 루트 문서 일부는 스캐폴드 초기 시점 기준의 설명을 포함하므로, 실제 파일과 다른 부분은 이 README와 실제 소스를 기준으로 확인하세요.
